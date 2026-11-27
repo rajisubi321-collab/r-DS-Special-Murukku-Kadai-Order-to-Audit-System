@@ -1,82 +1,82 @@
-# r-DS-Special-Murukku-Kadai-Order-to-Audit-System
-A web-based Order-to-Audit Management System for DS Special Murukku Kadai, built using React, Node.js, Express, Prisma and PostgreSQL. Manages sales orders, production, inventory, GST invoices, payments and audit reports in one integrated platform.
-# DS Special Murukku Kadai – Order-to-Audit System
+# DS Special Murukku Kadai – Order-to-Audit Management System
 
-A web-based order, production, inventory and audit management system developed for a small snacks manufacturing business.
+## Project Description
 
-The system connects the complete business workflow, from customer order entry to production, stock management, GST invoicing, payments and business reports.
+The **Order-to-Audit System** is a web-based application developed for DS Special Murukku Kadai to manage business operations in one place.
 
-## Features
+It connects sales orders, production, inventory, GST invoicing, payments and audit reports. It helps the business track products, raw materials, finished goods, customer orders and financial transactions.
 
-### 1. User Login and Role Management
+## GitHub Repository
+
+Project URL:https://github.com/rajisubi321-collab/r-DS-Special-Murukku-Kadai-Order-to-Audit-System.git
+
+## Technologies Used
+
+- Frontend: React.js, Vite
+- Backend: Node.js, Express.js
+- Database: PostgreSQL
+- ORM: Prisma
+- Authentication: JWT and bcrypt
+- Reporting: CSV exports and printable invoices/receipts
+
+## Main Features
+
+### 1. Login and User Roles
 - Admin
 - Salesman
 - Production Supervisor
 - Accountant
 - Owner
 
-Each role has access to the features relevant to its responsibilities.
-
 ### 2. Sales and Order Management
-- Customer and product management
-- Salesman order creation
-- Order approval and rejection
-- Order status tracking
-- Invoice generation
-- Printable invoice and payment receipt
+- Create customer orders
+- View and manage orders
+- Approve or reject orders
+- Track order status
 
 ### 3. Production Management
-- Product-wise Bill of Materials (BOM)
-- Production run entry
-- Planned and actual material consumption
-- Automatic raw material stock deduction
-- Finished goods stock updates
-- Production history
-- Production yield and material variance reports
+- Manage production batches
+- Record raw material consumption
+- Record finished product output
+- View production history
+- Monitor production variance and costing
 
 ### 4. Inventory Management
-- Raw material stock tracking
-- Finished goods stock tracking
-- Stock movement ledger
-- Current stock balance
-- Low-stock alerts
-- Reorder quantity settings
+- Track raw materials and finished goods
+- View stock balances and stock ledger
+- Monitor low-stock alerts
+- Configure minimum stock and reorder quantities
 
-### 5. Payments and Finance
-- Customer payment recording
-- Invoice-wise outstanding balance
-- Customer payment ageing
-- Payment history and printable receipts
+### 5. GST Invoice Management
+- Generate invoices
+- View invoice details
+- Print invoices
 
-### 6. Reports and Dashboard
-- Business dashboard
-- Monthly sales summary
-- Production costing report
-- Production variance report
-- GST summary report
-- Supplier purchase report
-- Customer outstanding report
+### 6. Payment Management
+- Record customer payments
+- Track invoice balances
+- View payment history
+- Print payment receipts
+- View outstanding amounts and ageing
+
+### 7. Reports and Dashboard
+- Sales reports
+- Production variance and costing reports
+- GST summary
+- Supplier purchase reports
+- Customer outstanding reports
 - Stock ledger
-- CSV exports
-
-### 7. Audit Management
-- Audit log
-- User activity tracking
-- Search and filters
+- Low-stock reports
 - CSV export
+- Business insights dashboard
 
-## Technology Stack
-
-| Component | Technology |
-|---|---|
-| Frontend | React.js |
-| Build Tool | Vite |
-| Backend | Node.js |
-| API | Express.js |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Authentication | JWT |
-| Password Security | bcrypt |
+### 8. Master Data Management
+- Products
+- Customers
+- Suppliers
+- Users
+- Stock items
+- Audit logs
 
 ## Project Structure
 
@@ -101,59 +101,53 @@ order-to-audit-system/
 ## Installation and Setup
 
 ### Requirements
-- Node.js 20 or later
-- PostgreSQL 16 or later
-- VS Code
+
+- Node.js
+- PostgreSQL
+- npm
 - Git
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone PASTE_YOUR_GITHUB_REPOSITORY_URL_HERE
 cd order-to-audit-system
 ```
 
 ### Step 2: Start PostgreSQL
 
-If using Docker Desktop:
+If Docker is configured:
 
 ```bash
 docker compose up -d
 ```
 
-### Step 3: Setup Backend
+Otherwise, start your local PostgreSQL server.
+
+### Step 3: Configure Backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file using `.env.example` and configure the database URL and JWT secret.
+Copy `.env.example` to `.env` and configure your PostgreSQL database connection and JWT secret.
 
-Prepare the database:
+Then run:
 
 ```bash
 npx prisma db push
 npx prisma generate
-```
-
-For a new empty demo database only, create sample data:
-
-```bash
-npm run db:seed
-```
-
-**Warning:** The seed script resets application data. Do not run it on an existing database containing records you want to keep.
-
-Start the backend:
-
-```bash
 npm run dev
 ```
 
-Backend URL: `http://localhost:5000`
+Backend runs at:
 
-### Step 4: Setup Frontend
+```text
+http://localhost:5000
+```
+
+### Step 4: Configure Frontend
 
 Open another terminal:
 
@@ -163,9 +157,11 @@ npm install
 npm run dev
 ```
 
-Frontend URL:
+Frontend runs at:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
 ## Demo Login Credentials
 
@@ -173,56 +169,43 @@ All demo accounts use the password:
 
 `Demo@12345`
 
-| Email | Role |
+| Role | Email |
 |---|---|
-| admin@orderaudit.local | Admin |
-| salesman@orderaudit.local | Salesman |
-| production@orderaudit.local | Production |
-| accountant@orderaudit.local | Accountant |
-| owner@orderaudit.local | Owner |
+| Admin | admin@orderaudit.local |
+| Salesman | salesman@orderaudit.local |
+| Production | production@orderaudit.local |
+| Accountant | accountant@orderaudit.local |
+| Owner | owner@orderaudit.local |
 
-These accounts are available when demo seed data has been created.
+**Note:** Demo accounts are available only after the database has been initialized with the project's seed data. Run the seed script only on a new or disposable database, because it may recreate application data.
 
-## Example Business Workflow
+## Business Workflow
 
 1. Salesman creates a customer order.
 2. Admin reviews and approves the order.
 3. Invoice is generated.
-4. Goods are dispatched and finished stock is reduced.
-5. Production supervisor records material consumption and production output.
-6. Raw material and finished goods stock balances are updated.
+4. Finished goods are dispatched.
+5. Production supervisor records material consumption and finished output.
+6. Inventory balances are updated through stock movements.
 7. Customer payments are recorded.
-8. Owner and accountant review business and audit reports.
+8. Accountant and owner review reports and business performance.
 
 ## Project Objective
 
-The main objective is to digitize and connect sales, production, inventory, invoicing and audit activities in a small manufacturing business.
-
-The system helps improve stock visibility, production tracking, cost monitoring and financial reporting.
-
-## Limitations
-
-This is an educational internship prototype and is not certified accounting or GST software.
-
-- GST and statutory compliance require professional verification.
-- Offline order synchronization is not fully implemented.
-- E-invoice and e-way bill integration are not implemented.
-- Supplier payment tracking is not a complete payable workflow.
-- Further automated testing and security hardening are needed before production deployment.
-
-Use sample data for demonstration and testing.
+The main objective is to provide a connected system that improves order tracking, production monitoring, inventory control, financial visibility and audit readiness for a small food manufacturing business.
 
 ## Future Enhancements
 
-- Offline order synchronization
-- Batch and expiry tracking
-- Supplier payment management
-- GST-compliant invoice configuration
-- Tally integration
-- Automated testing and deployment
+- Offline order entry and synchronization
+- Batch number and expiry tracking
+- Advanced GST and accounting integrations
+- Mobile-friendly improvements
+- Automated reorder suggestions
 
-## Author
+## Project Information
 
-Developed as an individual internship project.
+**Project Name:** DS Special Murukku Kadai – Order-to-Audit Management System
 
-**Project:** DS Special Murukku Kadai – Order-to-Audit System
+**Project Type:** Individual Internship Project
+
+**Purpose:** Business process automation for a small-scale snacks manufacturing unit.
